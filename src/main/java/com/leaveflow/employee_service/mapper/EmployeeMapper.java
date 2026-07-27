@@ -7,7 +7,7 @@ import com.leaveflow.employee_service.entity.Employee;
 
 @Component
 public class EmployeeMapper {
-	public EmployeeResponseDTO toResponse(Employee employee) {
+	public EmployeeResponseDTO toResponseDTO(Employee employee) {
 		return EmployeeResponseDTO.builder()
 				.id(employee.getId)
 				.matricule(employee.getMatricule())
