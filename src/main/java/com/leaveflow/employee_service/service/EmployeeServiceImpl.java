@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.leaveflow.employee_service.dto.EmployeeRequestDTO;
 import com.leaveflow.employee_service.dto.EmployeeResponseDTO;
 import com.leaveflow.employee_service.entity.Employee;
+import com.leaveflow.employee_service.entity.StatutEmploye;
 import com.leaveflow.employee_service.exception.DuplicateEmployeeException;
 import com.leaveflow.employee_service.exception.EmployeeNotFoundException;
 import com.leaveflow.employee_service.mapper.EmployeeMapper;
@@ -35,11 +36,11 @@ public class EmployeeServiceImpl implements EmployeeService {
 			throw new DuplicateEmployeeException("Un employé existe déjà avec l'email :"+dto.getEmail());		
 		}
 		if(employeeRepository.existsByMatricule(dto.getMatricule())) {
-			throw new DuplicateEmployeeException("Un employé existe déjà avec ce matricule : " +dto.getMatricule);
+			throw new DuplicateEmployeeException("Un employé existe déjà avec ce matricule : " + dto.getMatricule());
 		}
 		Employee manager =resolveManager(dto.getManagerId());
 		Employee employee =Employee.builder()
-				.matricule(dto.getMatricule)
+				.matricule(dto.getMatricule())
 				.nom(dto.getNom())
                 .prenom(dto.getPrenom())
                 .email(dto.getEmail())
@@ -50,7 +51,7 @@ public class EmployeeServiceImpl implements EmployeeService {
                 .statut(dto.getStatut() != null ? dto.getStatut() : StatutEmploye.ACTIF)
                 .tenantId(dto.getTenantId())
                 .build();
-		return EmployeeMapper.toResponseDTO(employeeRepository.save(employee));
+		return employeeMapper.toResponseDTO(employeeRepository.save(employee));
 	}
 
 	@Override

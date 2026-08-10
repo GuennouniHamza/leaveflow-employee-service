@@ -1,5 +1,6 @@
 package com.leaveflow.employee_service.dto;
 
+
 import java.time.LocalDate;
 
 import com.leaveflow.employee_service.entity.StatutEmploye;
@@ -24,6 +25,8 @@ public class EmployeeRequestDTO {
 		private String matricule;
 		@NotBlank(message = "Le prénom est obligatoire")
 		private String prenom;
+		@NotBlank(message = "Le nom est obligatoire")
+		private String nom;
 		@NotBlank(message = "L'email est obligatoire")
 		@Email(message = "Format d'email invalide")
 		private String email;
