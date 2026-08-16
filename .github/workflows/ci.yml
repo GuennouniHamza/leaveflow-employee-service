@@ -23,6 +23,7 @@ jobs:
 
       - name: Build et tests
         run: mvn -B clean verify
+
   build-and-push-image:
     needs: build-and-test
     if: github.event_name == 'push'
@@ -38,6 +39,9 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Convertir le nom du propriétaire en minuscules
+        run: echo "OWNER_LC=${GITHUB_REPOSITORY_OWNER,,}" >> $GITHUB_ENV
 
       - name: Build et push de l'image
         uses: docker/build-push-action@v5
